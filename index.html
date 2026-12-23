@@ -3,150 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UangKu — Catat Pengeluaran & Aset Investasi</title>
+  <title>UangKu v1.1 — Aplikasi Keuangan & Portofolio Modern</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    :root { --bg: #050811; --card: rgba(15, 23, 42, 0.72); --border: rgba(148, 163, 184, 0.14); --accent: #14b8a6; }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-    body { background: #090d16; color: #f8fafc; overflow-x: hidden; line-height: 1.65; }
-    .bg-glow { position: fixed; width: 520px; height: 520px; background: radial-gradient(circle, rgba(20,184,166,0.18), transparent 70%); top: -120px; left: -100px; z-index: -1; animation: pulseGlow 8s ease-in-out infinite alternate; }
-    .bg-glow-2 { position: fixed; width: 480px; height: 480px; background: radial-gradient(circle, rgba(56,189,248,0.12), transparent 70%); bottom: -100px; right: -100px; z-index: -1; animation: pulseGlow 10s ease-in-out infinite alternate-reverse; }
-    .container { max-width: 1100px; margin: auto; padding: 0 24px; }
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
-    .logo { font-size: 24px; font-weight: 800; color: #2dd4bf; display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; }
-    .badge { background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(45, 212, 191, 0.25); color: #5eead4; padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; }
-    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; padding: 45px 0 80px; }
-    .hero-text { opacity: 0; transform: translateY(24px); animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.15; margin: 18px 0; background: linear-gradient(135deg, #ffffff 30%, #5eead4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; }
-    .hero p { color: #94a3b8; font-size: 17px; margin-bottom: 32px; max-width: 520px; }
-    .btn-dl { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #0d9488, #14b8a6); color: white; text-decoration: none; padding: 16px 34px; border-radius: 16px; font-weight: 700; font-size: 17px; box-shadow: 0 12px 30px rgba(20, 184, 166, 0.35); transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-    .btn-dl:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 20px 40px rgba(20, 184, 166, 0.5); }
-    .sub-info { margin-top: 14px; font-size: 13px; color: #64748b; }
-    .phone-wrap { display: flex; justify-content: center; opacity: 0; animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards, float 5s ease-in-out 1.2s infinite; }
-    .phone { width: 295px; background: rgba(30, 41, 59, 0.85); backdrop-filter: blur(12px); border: 5px solid #334155; border-radius: 38px; padding: 20px; box-shadow: 0 30px 70px rgba(0,0,0,0.65); }
-    .card-teal { background: linear-gradient(135deg, #0f766e, #14b8a6); border-radius: 20px; padding: 18px; margin-bottom: 14px; box-shadow: 0 10px 25px rgba(13, 148, 136, 0.3); }
-    .card-dark { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255,255,255,0.05); border-radius: 15px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
-    .card-dark:hover { transform: translateX(4px); border-color: rgba(45, 212, 191, 0.3); }
-    .section { padding: 65px 0; }
-    .sec-title { text-align: center; font-size: 32px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
-    .sec-sub { text-align: center; color: #94a3b8; margin-bottom: 48px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-    .feat-card { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(51, 65, 85, 0.8); border-radius: 24px; padding: 30px; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); opacity: 0; transform: translateY(30px); }
-    .feat-card.show { opacity: 1; transform: translateY(0); }
-    .feat-card:hover { border-color: #2dd4bf; transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-    .icon-box { width: 54px; height: 54px; background: rgba(45, 212, 191, 0.14); color: #2dd4bf; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 25px; margin-bottom: 18px; }
-    .feat-card h3 { font-size: 20px; margin-bottom: 10px; }
-    .feat-card p { color: #94a3b8; font-size: 14.5px; }
-    .dev-quote { background: linear-gradient(135deg, rgba(15, 118, 110, 0.25), rgba(30, 41, 59, 0.85)); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 28px; padding: 44px 32px; text-align: center; position: relative; overflow: hidden; opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-    .dev-quote.show { opacity: 1; transform: translateY(0); }
-    .dev-quote blockquote { font-size: 23px; font-weight: 700; color: #ffffff; max-width: 720px; margin: 16px auto; line-height: 1.45; }
-    .dev-tag { color: #5eead4; font-size: 14px; font-weight: 600; }
-    .steps { background: rgba(30, 41, 59, 0.6); border-radius: 24px; padding: 36px; border: 1px solid #334155; }
-    footer { text-align: center; padding: 40px 0; color: #64748b; font-size: 14px; border-top: 1px solid rgba(30, 41, 59, 0.8); margin-top: 40px; }
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-14px); } }
-    @keyframes pulseGlow { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.15); opacity: 1; } }
-    @media (max-width: 768px) { .hero { grid-template-columns: 1fr; text-align: center; } .hero h1 { font-size: 36px; } .hero p { margin: 0 auto 28px; } .dev-quote blockquote { font-size: 19px; } }
+    body { background: var(--bg); color: #f8fafc; overflow-x: hidden; line-height: 1.6; }
+    .grid-bg { position: fixed; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%); z-index: -2; }
+    .orb { position: fixed; border-radius: 50%; filter: blur(90px); z-index: -1; animation: orbMove 12s ease-in-out infinite alternate; }
+    .orb-1 { width: 420px; height: 420px; background: rgba(20, 184, 166, 0.22); top: -80px; left: -60px; }
+    .orb-2 { width: 380px; height: 380px; background: rgba(56, 189, 248, 0.16); bottom: 5%; right: -80px; animation-delay: -5s; }
+    .container { max-width: 1120px; margin: auto; padding: 0 24px; }
+    .update-bar { background: linear-gradient(90deg, rgba(20,184,166,0.16), rgba(56,189,248,0.16), rgba(20,184,166,0.16)); background-size: 200% auto; border-bottom: 1px solid rgba(45,212,191,0.28); text-align: center; padding: 10px 16px; font-size: 13.5px; font-weight: 600; color: #5eead4; animation: shimmer 4s linear infinite; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+    .logo { font-size: 23px; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(135deg, #fff, #5eead4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-pill { background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 7px 16px; border-radius: 99px; font-size: 13px; color: #cbd5e1; backdrop-filter: blur(8px); }
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; padding: 36px 0 80px; }
+    .hero-left { opacity: 0; transform: translateY(28px); animation: revealUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .pill-new { display: inline-flex; align-items: center; gap: 8px; background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(45, 212, 191, 0.35); color: #5eead4; padding: 6px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700; margin-bottom: 18px; }
+    .dot-live { width: 8px; height: 8px; background: #2dd4bf; border-radius: 50%; box-shadow: 0 0 10px #2dd4bf; animation: blink 1.5s infinite; }
+    .hero h1 { font-size: 52px; font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 20px; background: linear-gradient(180deg, #ffffff 20%, #94a3b8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero h1 span { background: linear-gradient(135deg, #2dd4bf, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: #94a3b8; font-size: 17px; margin-bottom: 32px; max-width: 510px; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; text-decoration: none; padding: 16px 32px; border-radius: 16px; font-weight: 700; font-size: 16.5px; box-shadow: 0 12px 35px rgba(20, 184, 166, 0.35); transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+    .btn-primary:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 20px 45px rgba(20, 184, 166, 0.55); }
+    .btn-sec { display: inline-flex; align-items: center; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #e2e8f0; text-decoration: none; padding: 16px 24px; border-radius: 16px; font-weight: 600; font-size: 15px; transition: 0.3s; }
+    .btn-sec:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
+    .meta-row { display: flex; gap: 24px; margin-top: 26px; font-size: 13px; color: #64748b; }
+    .mockup-area { display: flex; justify-content: center; perspective: 1000px; opacity: 0; animation: revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; }
+    .phone-frame { width: 310px; background: rgba(15, 23, 42, 0.9); border: 5px solid #1e293b; border-radius: 40px; padding: 18px; box-shadow: 0 35px 80px rgba(0,0,0,0.75), 0 0 0 1px rgba(45,212,191,0.2); transform: rotateY(-6deg) rotateX(4deg); transition: transform 0.5s ease; }
+    .phone-frame:hover { transform: rotateY(0deg) rotateX(0deg) translateY(-6px); }
+    .phone-tabs { display: flex; gap: 6px; background: #090d16; padding: 5px; border-radius: 14px; margin-bottom: 14px; }
+    .p-tab { flex: 1; text-align: center; padding: 7px 4px; font-size: 11.5px; font-weight: 700; border-radius: 10px; cursor: pointer; color: #64748b; transition: 0.3s; }
+    .p-tab.active { background: #14b8a6; color: #fff; }
+    .p-screen { display: none; animation: fadeIn 0.35s ease; }
+    .p-screen.active { display: block; }
+    .app-banner { background: linear-gradient(135deg, #0f766e, #14b8a6); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+    .app-item { background: #090d16; border: 1px solid rgba(255,255,255,0.05); border-radius: 14px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .section { padding: 70px 0; }
+    .sec-head { text-align: center; max-width: 600px; margin: 0 auto 48px; }
+    .sec-head h2 { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 10px; }
+    .sec-head p { color: #94a3b8; font-size: 15.5px; }
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .b-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 28px; backdrop-filter: blur(12px); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); opacity: 0; transform: translateY(25px); }
+    .b-card.show { opacity: 1; transform: translateY(0); }
+    .b-card:hover { border-color: rgba(45, 212, 191, 0.45); transform: translateY(-6px); box-shadow: 0 20px 45px rgba(0,0,0,0.45); }
+    .col-7 { grid-column: span 7; } .col-5 { grid-column: span 5; } .col-4 { grid-column: span 4; }
+    .b-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #2dd4bf; background: rgba(20,184,166,0.12); padding: 4px 10px; border-radius: 8px; margin-bottom: 14px; }
+    .b-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+    .b-card p { color: #94a3b8; font-size: 14px; }
+    .quote-box { background: linear-gradient(135deg, rgba(15,118,110,0.22), rgba(15,23,42,0.9)); border: 1px solid rgba(45,212,191,0.3); border-radius: 28px; padding: 48px 32px; text-align: center; opacity: 0; transform: translateY(25px); transition: 0.7s ease; }
+    .quote-box.show { opacity: 1; transform: translateY(0); }
+    .quote-box blockquote { font-size: 24px; font-weight: 700; max-width: 720px; margin: 16px auto; line-height: 1.45; }
+    .guide-box { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 34px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .step-item span { display: inline-block; width: 28px; height: 28px; background: #14b8a6; color: #050811; font-weight: 800; border-radius: 50%; text-align: center; line-height: 28px; margin-bottom: 10px; font-size: 13px; }
+    footer { text-align: center; padding: 40px 0; color: #64748b; font-size: 13.5px; border-top: 1px solid var(--border); margin-top: 50px; }
+    @keyframes revealUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+    @keyframes orbMove { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, 30px) scale(1.12); } }
+    @keyframes shimmer { to { background-position: 200% center; } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @media (max-width: 850px) { .hero { grid-template-columns: 1fr; text-align: center; } .hero h1 { font-size: 36px; } .hero p, .meta-row { margin-left: auto; margin-right: auto; justify-content: center; } .cta-group { justify-content: center; } .col-7, .col-5, .col-4 { grid-column: span 12; } .phone-frame { transform: none; } }
   </style>
 </head>
 <body>
-  <div style="background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;text-align:center;padding:10px 16px;font-weight:700;font-size:14px;">🚀 Update Terbaru v1.1 Menanti Kamu! Ada Budget Manager, Hutang Piutang & Kalender Keuangan — Yuk Update Sekarang!</div>
+  <div class="grid-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
 
-  <div class="bg-glow"></div>
-  <div class="bg-glow-2"></div>
+  <div class="update-bar">Update Terbaru v1.1 Menanti Kamu — Kini Hadir dengan Budget Manager, Hutang Piutang &amp; Kalender Keuangan</div>
 
   <div class="container">
     <nav>
-      <div class="logo">💳 UangKu</div>
-      <span class="badge">Gratis • Offline & Ringan</span>
+      <div class="logo">UangKu</div>
+      <div class="nav-pill">Versi 1.1 • Gratis &amp; Tanpa Iklan</div>
     </nav>
 
     <section class="hero">
-      <div class="hero-text">
-        <span class="badge">✨ Aplikasi Keuangan & Portofolio Pribadi</span>
-        <h1>Catat pengeluaran? Di UangKu aja!</h1>
-        <p>Kelola arus kas harian, mingguan, bulanan, hingga tabungan tahunan sekaligus pantau portofolio Saham, Crypto, Emas, dan Properti dalam satu aplikasi minimalis tanpa iklan.</p>
-        <a href="https://github.com/computersdazumba-code/uangku/releases/download/v1.1/UangKu.apk" class="btn-dl">⬇️ Download UangKu APK</a>
-
-        <div class="sub-info">Android 7.0+ • Ukuran ~47 MB • 100% Data Tersimpan Aman di HP</div>
+      <div class="hero-left">
+        <div class="pill-new"><span class="dot-live"></span> Rilis Terbaru v1.1 Tersedia</div>
+        <h1>Catat pengeluaran? <span>Di UangKu aja!</span></h1>
+        <p>Aplikasi finansial pribadi serba ada: pantau arus kas harian hingga tahunan, atur batas anggaran kategori, serta kelola aset Saham, Crypto, Emas, dan Properti dalam satu tampilan modern.</p>
+        <div class="cta-group">
+          <a href="https://github.com" class="btn-primary">↓ Download UangKu v1.1</a>
+          <a href="#fitur" class="btn-sec">Lihat Fitur</a>
+        </div>
+        <div class="meta-row">
+          <span>Android 7.0+</span>
+          <span>•</span>
+          <span>100% Offline &amp; Aman</span>
+          <span>•</span>
+          <span>Ekspor Excel</span>
+        </div>
       </div>
 
-      <div class="phone-wrap">
-        <div class="phone">
-          <div class="card-teal">
-            <div style="font-size:12px; opacity:0.85;">Terkumpul 1 Tahun</div>
-            <div style="font-size:24px; font-weight:800; margin:4px 0;">Rp 48.500.000</div>
-            <div style="font-size:12px; color:#fde047;">Keluar Hari Ini: Rp 45.000</div>
+      <div class="mockup-area">
+        <div class="phone-frame">
+          <div class="phone-tabs">
+            <div class="p-tab active" onclick="switchTab(0, this)">Pribadi</div>
+            <div class="p-tab" onclick="switchTab(1, this)">Aset</div>
+            <div class="p-tab" onclick="switchTab(2, this)">Alat</div>
           </div>
-          <div class="card-dark">
-            <div><div style="font-weight:700; font-size:14px;">📈 Saham & Crypto</div><div style="font-size:11px; color:#94a3b8;">Portofolio Online</div></div>
-            <div style="color:#4ade80; font-weight:700; font-size:13px;">+14.2%</div>
+          <div class="p-screen active" id="scr-0">
+            <div class="app-banner">
+              <div style="font-size:11px; opacity:0.85;">Terkumpul 1 Tahun</div>
+              <div style="font-size:22px; font-weight:800; margin:3px 0;">Rp 48.500.000</div>
+              <div style="font-size:11px; color:#fde047;">Keluar Hari Ini: Rp 45.000</div>
+            </div>
+            <div class="app-item"><span>Makan (Budget 60%)</span><span style="color:#f87171; font-weight:700;">-Rp 300.000</span></div>
+            <div class="app-item"><span>Gaji Bulanan</span><span style="color:#2dd4bf; font-weight:700;">+Rp 6.500.000</span></div>
           </div>
-          <div class="card-dark">
-            <div><div style="font-weight:700; font-size:14px;">🪙 Emas & Tanah</div><div style="font-size:11px; color:#94a3b8;">Aset Offline</div></div>
-            <div style="color:#38bdf8; font-weight:700; font-size:13px;">Tercatat</div>
+          <div class="p-screen" id="scr-1">
+            <div class="app-banner" style="background:linear-gradient(135deg,#1e293b,#334155);">
+              <div style="font-size:11px; opacity:0.8;">Total Aset Online &amp; Offline</div>
+              <div style="font-size:22px; font-weight:800; margin:3px 0;">Rp 125.000.000</div>
+              <div style="font-size:11px; color:#4ade80;">Untung: +Rp 18.400.000</div>
+            </div>
+            <div class="app-item"><span>BBCA &amp; Bitcoin</span><span style="color:#38bdf8; font-weight:700;">Online</span></div>
+            <div class="app-item"><span>Emas 15 gram</span><span style="color:#fbbf24; font-weight:700;">Offline</span></div>
           </div>
-          <div class="card-dark">
-            <div><div style="font-weight:700; font-size:14px;">🎯 Target Tabungan</div><div style="font-size:11px; color:#94a3b8;">Dana Darurat</div></div>
-            <div style="color:#fbbf24; font-weight:700; font-size:13px;">80%</div>
+          <div class="p-screen" id="scr-2">
+            <div class="app-item"><span>Kekayaan Bersih</span><span style="color:#2dd4bf;">Net Worth</span></div>
+            <div class="app-item"><span>Budget Manager</span><span style="color:#fb923c;">Aktif</span></div>
+            <div class="app-item"><span>Hutang &amp; Piutang</span><span style="color:#f87171;">Tercatat</span></div>
+            <div class="app-item"><span>Kalender &amp; Excel</span><span style="color:#38bdf8;">Lengkap</span></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="sec-head">
+        <h2>Dirancang Minimalis, Penuh Tenaga</h2>
+        <p>Klik tab pada pratinjau ponsel di atas atau jelajahi fitur unggulan UangKu v1.1 di bawah ini.</p>
+      </div>
+      <div class="bento">
+        <div class="b-card col-7">
+          <span class="b-tag">Arus Kas</span>
+          <h3>Budget Manager &amp; Keuangan Harian</h3>
+          <p>Atur batas anggaran bulanan per kategori seperti Makan, Transportasi, dan Belanja. Bilah progres otomatis muncul di layar utama lengkap dengan grafik pemasukan vs pengeluaran 6 bulan terakhir.</p>
+        </div>
+        <div class="b-card col-5">
+          <span class="b-tag">Investasi</span>
+          <h3>Portofolio Online &amp; Offline</h3>
+          <p>Pisahkan investasi Saham &amp; Crypto (lengkap dengan diagram lingkaran persentase) dengan aset fisik seperti Emas (gram), Tanah (m²), dan kendaraan.</p>
+        </div>
+        <div class="b-card col-4">
+          <span class="b-tag">Pencatatan</span>
+          <h3>Hutang &amp; Piutang</h3>
+          <p>Catat uang yang dipinjamkan maupun pinjaman pribadi lengkap dengan status lunas agar tidak terlupa.</p>
+        </div>
+        <div class="b-card col-4">
+          <span class="b-tag">Riwayat</span>
+          <h3>Kalender Keuangan</h3>
+          <p>Pilih tanggal mana pun pada kalender interaktif untuk melacak seluruh riwayat transaksi di hari tersebut.</p>
+        </div>
+        <div class="b-card col-4">
+          <span class="b-tag">Utilitas</span>
+          <h3>Net Worth, Kalkulator &amp; Excel</h3>
+          <p>Hitung Total Kekayaan Bersih otomatis, kalkulator cepat, target tabungan, notepad, dan ekspor data ke Excel (CSV).</p>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <h2 class="sec-title">Semua yang Kamu Butuhkan dalam Satu Genggaman</h2>
-      <p class="sec-sub">Dirancang minimalis, cepat, mendukung Mode Gelap, dan tanpa ribet.</p>
-      <div class="grid-3">
-        <div class="feat-card">
-          <div class="icon-box">📊</div>
-          <h3>Arus Kas & Grafik 6 Bulan</h3>
-          <p>Pantau pengeluaran hari ini, 1 minggu, 1 bulan, hingga akumulasi tabungan 1 tahun lengkap dengan batas anggaran bulanan dan grafik visual.</p>
-        </div>
-        <div class="feat-card">
-          <div class="icon-box">💎</div>
-          <h3>Aset Online & Offline</h3>
-          <p>Pisahkan portofolio Saham & Crypto (lengkap dengan diagram lingkaran & hitung untung/minus) dengan aset fisik seperti Emas (gram), Tanah (m²), dan Mobil.</p>
-        </div>
-        <div class="feat-card">
-          <div class="icon-box">🧰</div>
-          <h3>Alat Pintar & Ekspor Excel</h3>
-          <p>Dilengkapi kalkulator cepat, target tabungan, notepad pribadi, ringkasan Total Kekayaan Bersih (Net Worth), serta ekspor data siap buka di Excel.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="dev-quote reveal">
-        <span class="badge">💬 Pesan dari Developer</span>
+      <div class="quote-box reveal">
+        <div class="pill-new">Pesan dari Developer</div>
         <blockquote>"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."</blockquote>
-        <div class="dev-tag">— Developer UangKu</div>
+        <div style="color:#5eead4; font-weight:600; font-size:14px;">— Developer UangKu</div>
       </div>
     </section>
 
     <section class="section">
-      <div class="steps">
-        <h3 style="font-size:22px; margin-bottom:16px;">📲 Cara Instal Aplikasi UangKu di Android</h3>
-        <p style="color:#cbd5e1; margin-bottom:8px;">1. Tekan tombol <b>Download UangKu APK</b> di atas hingga unduhan selesai.</p>
-        <p style="color:#cbd5e1; margin-bottom:8px;">2. Buka file <b>UangKu.apk</b> dari notifikasi atau folder <i>Download</i> di HP kamu.</p>
-        <p style="color:#cbd5e1;">3. Jika muncul izin keamanan <i>"Instal dari sumber tidak dikenal"</i>, pilih <b>Izinkan / Tetap Instal</b>, lalu buka aplikasi UangKu!</p>
+      <div class="sec-head">
+        <h2>Cara Instal &amp; Update Aplikasi</h2>
+        <p>Jika sudah memiliki versi lama, cukup instal menimpa tanpa menghapus aplikasi agar datamu tetap aman.</p>
+      </div>
+      <div class="guide-box">
+        <div class="step-item"><span>1</span><h4>Unduh APK v1.1</h4><p style="color:#94a3b8; font-size:13.5px;">Tekan tombol <b>Download UangKu v1.1</b> di bagian atas halaman ini.</p></div>
+        <div class="step-item"><span>2</span><h4>Buka File Unduhan</h4><p style="color:#94a3b8; font-size:13.5px;">Ketuk file <b>UangKu.apk</b> di bilah notifikasi atau folder Download ponsel.</p></div>
+        <div class="step-item"><span>3</span><h4>Instal / Update</h4><p style="color:#94a3b8; font-size:13.5px;">Pilih <b>Tetap Instal / Update</b> jika diminta izin keamanan Android.</p></div>
       </div>
     </section>
 
-    <footer>© 2026 UangKu App • Dibuat dengan ❤️ untuk pengelolaan keuangan lebih baik.</footer>
+    <footer>© 2026 UangKu App • Catat pengeluaran? Di UangKu aja!</footer>
   </div>
 
   <script>
-    const items = document.querySelectorAll('.feat-card, .reveal');
+    function switchTab(idx, el) {
+      document.querySelectorAll('.p-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.p-screen').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('scr-' + idx).classList.add('active');
+    }
     const obs = new IntersectionObserver(entries => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('show'), i * 120);
-        }
-      });
+      entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('show'), i * 100); });
     }, { threshold: 0.12 });
-    items.forEach(el => obs.observe(el));
+    document.querySelectorAll('.b-card, .reveal').forEach(el => obs.observe(el));
   </script>
 </body>
 </html>
