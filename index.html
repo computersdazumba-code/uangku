@@ -6,34 +6,36 @@
 <title>UangKu v1.1 — Aplikasi Keuangan & Portofolio Modern</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f7f4;--card:#fff;--ink:#0d2b22;--mute:#557268;--green:#0b6e4f;--lime:#c8f560;--line:#d8e6de;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#081a14;--card:#0f261e;--ink:#e9f5ee;--mute:#94b3a6;--green:#35c48f;--line:#1e3d32;color-scheme:dark}}
+:root{--bg:#05100d;--card:#0c1d18;--ink:#eefcf5;--mute:#9bbcae;--green:#3ee6a0;--lime:#c8f560;--line:#1f3d32;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
 .w{max-width:1040px;margin:auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;font-weight:800;font-size:1.3rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;font-weight:800;font-size:1.3rem;position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:#05100db3}
 nav small{font-size:.8rem;color:var(--mute);font-weight:600}
-a.btn{display:inline-block;background:var(--lime);color:#0d2b22;font-weight:800;text-decoration:none;padding:14px 24px;border-radius:99px}
+a.btn{display:inline-block;background:var(--lime);color:#0d2b22;font-weight:800;text-decoration:none;padding:14px 24px;border-radius:99px;animation:pulse 2s infinite;transition:scale .2s}
+a.btn:hover{scale:1.07}
 a.alt{color:#fff;font-weight:600;margin-left:16px}
-.hero{background:#073b2b;color:#fff;border-radius:32px;padding:44px 28px;display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
-h1{font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:18px}
+.hero{background:linear-gradient(135deg,#0c3b2c99,#10152f99);border:1px solid #ffffff22;perspective:900px;color:#fff;border-radius:32px;padding:44px 28px;display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+h1{font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:18px;background:linear-gradient(90deg,#fff,#c8f560,#3ee6a0,#8fb4ff,#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 .hero p{color:#cfe6dc;margin-bottom:24px}
 .hero .meta{font-size:.85rem;margin:18px 0 0}
-.phone{background:var(--card);color:var(--ink);border-radius:30px;border:8px solid #02150f;padding:18px;width:100%;max-width:310px;justify-self:center}
+.phone{background:var(--card);color:var(--ink);border-radius:30px;border:8px solid #000;padding:18px;width:100%;max-width:310px;justify-self:center;box-shadow:0 30px 80px #3ee6a055;animation:float 4s ease-in-out infinite}
 .tabs{display:flex;gap:6px;margin-bottom:16px}
-.tabs button{flex:1;border:0;border-radius:99px;padding:8px;font:600 .85rem inherit;background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button{flex:1;border:0;border-radius:99px;padding:8px;font-family:inherit;font-size:.85rem;font-weight:600;background:var(--bg);color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--green);color:var(--bg)}
 .screen{min-height:235px}
 .screen b{display:block;font-size:1.8rem;margin-bottom:8px}
 .row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}
 h2{font-size:1.9rem;letter-spacing:-.02em;margin:64px 0 20px;line-height:1.25}
+#fitur{scroll-margin-top:80px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-article.top{grid-column:1/-1;background:var(--lime);color:#0d2b22;border:0}
+article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:translate .3s,border-color .3s,box-shadow .3s}
+article:hover{translate:0 -8px;border-color:var(--green);box-shadow:0 18px 45px #3ee6a033}
+article.top{grid-column:1/-1;background:linear-gradient(120deg,#c8f560,#3ee6a0);color:#0d2b22;border:0}
 h3{font-size:1.15rem;margin-bottom:6px}
 article p,li span{color:var(--mute)}
-article.top p{color:#24473a}
+article.top p{color:#12392b}
 blockquote{margin-top:64px;border-left:5px solid var(--green);padding-left:20px;font-size:1.35rem;font-weight:600}
 blockquote footer{font-size:.9rem;color:var(--mute);margin-top:8px}
 ol{padding:0;list-style:none;counter-reset:s}
@@ -42,32 +44,20 @@ li::before{content:counter(s);position:absolute;left:0;width:38px;height:38px;bo
 li b{display:block}
 .end{text-align:center;padding:40px 0}
 a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-
-:root{--bg:#05100d;--card:#0c1d18;--ink:#eefcf5;--mute:#9bbcae;--green:#3ee6a0;--lime:#c8f560;--line:#1f3d32;color-scheme:dark}
-body{overflow-x:hidden}
 body::before,body::after{content:"";position:fixed;width:70vmax;height:70vmax;border-radius:50%;z-index:-1;filter:blur(90px);opacity:.28;animation:drift 12s ease-in-out infinite alternate}
 body::before{background:#10c98a;top:-30vmax;left:-25vmax}
 body::after{background:#5b5cf0;bottom:-35vmax;right:-30vmax;animation-delay:-6s}
 @keyframes drift{to{transform:translate(20vw,15vh) scale(1.25)}}
-nav{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:#05100db3}
-.hero{background:linear-gradient(135deg,#0c3b2c99,#10152f99);border:1px solid #ffffff22;perspective:900px}
-h1{background:linear-gradient(90deg,#fff,#c8f560,#3ee6a0,#8fb4ff,#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:300%}}
-.phone{box-shadow:0 30px 80px #3ee6a055;animation:float 4s ease-in-out infinite;border-color:#000}
 @keyframes float{0%,100%{transform:translateY(0) rotateY(-9deg)}50%{transform:translateY(-16px) rotateY(7deg)}}
 .screen:not([hidden]) .row{animation:in .5s both}
 .screen .row:nth-of-type(2){animation-delay:.12s}.screen .row:nth-of-type(3){animation-delay:.24s}
 @keyframes in{from{opacity:0;transform:translateX(30px)}}
-a.btn{animation:pulse 2s infinite;transition:scale .2s}a.btn:hover{scale:1.07}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #c8f56099}70%,100%{box-shadow:0 0 0 18px #c8f56000}}
-article{transition:translate .3s,border-color .3s,box-shadow .3s}
-article:hover{translate:0 -8px;border-color:var(--green);box-shadow:0 18px 45px #3ee6a033}
-article.top{background:linear-gradient(120deg,#c8f560,#3ee6a0)}
-article.top p{color:#12392b}
 .js .rv{opacity:0;transform:translateY(40px) scale(.96);transition:.7s cubic-bezier(.2,.8,.2,1)}
 .js .rv.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .rv>article{height:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -124,24 +114,24 @@ article.top p{color:#12392b}
   <li><b>Buka file unduhan</b><span>Ketuk file UangKu.apk di bilah notifikasi atau folder Download ponsel.</span></li>
   <li><b>Instal / update</b><span>Pilih Tetap Instal / Update jika diminta izin keamanan Android.</span></li>
 </ol>
-<div class="end"><a class="btn" href="https://github.com/computersdazumba-code/uangku/releases/download/v1.1/UangKu.apk">Download UangKu v1.1</a></div>
 <p class="end">© 2026 UangKu App</p>
 </div>
 <script>
 const t=document.querySelectorAll('.tabs button'),s=document.querySelectorAll('.screen');
-t.forEach((b,i)=>b.onclick=()=>{t.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);s[j].hidden=i!==j})});
 
 if('IntersectionObserver' in window){
 document.documentElement.classList.add('js');
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('h2,article,blockquote,li,.end .btn').forEach(e=>{const w=document.createElement('div');w.className='rv';if(e.matches('.top'))w.style.gridColumn='1/-1';if(e.tagName!=='LI'){e.before(w);w.append(e);o.observe(w)}else{e.classList.add('rv');o.observe(e)}});
+document.querySelectorAll('h2,article,blockquote,li').forEach(e=>{const w=document.createElement('div');w.className='rv';if(e.matches('.top'))w.style.gridColumn='1/-1';if(e.tagName!=='LI'){e.before(w);w.append(e);o.observe(w)}else{e.classList.add('rv');o.observe(e)}});
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function count(el){const n=+el.textContent.replace(/\D/g,'');if(!n||still)return;const a=performance.now();(function f(t){const k=Math.max(0,Math.min((t-a)/1200,1));el.textContent='Rp '+Math.round(n*(1-(1-k)**3)).toLocaleString('id-ID');if(k<1)requestAnimationFrame(f)})(a)}
 const nums=[...document.querySelectorAll('.screen b')];nums.forEach(b=>b.dataset.v=b.textContent);
-count(nums[0]);
-let i=0;const auto=setInterval(()=>{if(!still)show((i+1)%3)},3500);
+// Selalu hitung dari angka asli (data-v), bukan angka yang sedang beranimasi
+function count(el){const n=+el.dataset.v.replace(/\D/g,'');if(!n||still)return;const a=performance.now();(function f(t){const k=Math.max(0,Math.min((t-a)/1200,1));el.textContent='Rp '+Math.round(n*(1-(1-k)**3)).toLocaleString('id-ID');if(k<1)requestAnimationFrame(f)})(a)}
+let i=0;
 function show(n){i=n;t.forEach((x,j)=>{x.setAttribute('aria-selected',n===j);s[j].hidden=n!==j});count(nums[n])}
+count(nums[0]);
+const auto=setInterval(()=>{if(!still)show((i+1)%3)},3500);
 t.forEach((b,n)=>b.onclick=()=>{clearInterval(auto);show(n)});
 </script>
 </body>
