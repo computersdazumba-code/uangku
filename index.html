@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UangKu v1.6 — Aplikasi Keuangan & Portofolio Modern</title>
+<title>UangKu v1.7 — Aplikasi Keuangan & Portofolio Modern</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#05100d;--card:#0c1d18;--ink:#eefcf5;--mute:#9bbcae;--green:#3ee6a0;--lime:#c8f560;--line:#1f3d32;color-scheme:dark}
@@ -35,6 +35,12 @@ article.top{grid-column:1/-1;background:linear-gradient(120deg,#c8f560,#3ee6a0);
 h3{font-size:1.15rem;margin-bottom:6px}
 article p,li span{color:var(--mute)}
 article.top p{color:#12392b}
+.cl{list-style:none;padding:0;display:grid;gap:12px}
+.cl li{padding:0;display:flex;gap:12px;align-items:flex-start}
+.cl li::before{content:none}
+.tag{flex-shrink:0;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:99px;margin-top:3px}
+.tag.new{background:#3ee6a022;color:var(--green);border:1px solid #3ee6a044}
+.tag.fix{background:#c8f56022;color:var(--lime);border:1px solid #c8f56044}
 blockquote{margin-top:64px;border-left:5px solid var(--green);padding-left:20px;font-size:1.35rem;font-weight:600}
 blockquote footer{font-size:.9rem;color:var(--mute);margin-top:8px}
 ol{padding:0;list-style:none;counter-reset:s}
@@ -65,9 +71,9 @@ body::after{background:#5b5cf0;bottom:-35vmax;right:-30vmax;animation-delay:-6s}
   <div>
     <h1>Catat pengeluaran? Di UangKu aja!</h1>
     <p>Aplikasi finansial pribadi serba ada: pantau arus kas harian hingga tahunan, atur batas anggaran kategori, serta kelola aset Saham, Crypto, Emas, dan Properti dalam satu tampilan modern.</p>
-    <a class="btn" href="https://github.com/computersdazumba-code/uangku/releases/download/v1.6/UangKu.apk">Download UangKu v1.6</a>
+    <a class="btn" href="https://github.com/computersdazumba-code/uangku/releases/download/v1.7/UangKu.apk">Download UangKu v1.7</a>
     <a class="alt" href="#fitur">Lihat fitur →</a>
-    <p class="meta">Android 8.0+, 100% offline & aman, ekspor Excel</p>
+    <p class="meta">Android 8.0+, ~49,9 MB, 100% offline & aman, ekspor Excel</p>
   </div>
   <div class="phone">
     <div class="tabs" role="tablist">
@@ -105,10 +111,21 @@ body::after{background:#5b5cf0;bottom:-35vmax;right:-30vmax;animation-delay:-6s}
 
 <blockquote>“Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.”<footer>Developer UangKu</footer></blockquote>
 
+<h2>Yang baru di UangKu v1.7</h2>
+<article>
+  <ul class="cl">
+    <li><span class="tag new">BARU</span><div><b>Desain UI modern & lebih rapi</b><span>Palet warna baru (mode terang & gelap), border tipis, angka sejajar rapi (<i>tabular figures</i>), serta <i>drag handle</i> di semua form.</span></div></li>
+    <li><span class="tag new">BARU</span><div><b>Animasi loading minimalis</b><span>Splash screen simpel & modern dengan ikon <i>squircle</i> teal dan indikator bar meluncur halus (lebih cepat, 1,75 detik).</span></div></li>
+    <li><span class="tag new">BARU</span><div><b>Komponen lebih informatif</b><span>Toggle <i>segmented pill</i> di Aset & form, donat lebih ramping lengkap dengan nominal Rp, grid Alat bento 2 kolom, ringkasan Piutang/Hutang, sisa Target Tabungan, tombol hapus cari (×), dan <i>empty state</i> bersih.</span></div></li>
+    <li><span class="tag fix">FIX</span><div><b>Perbaikan auto-update</b><span>URL pengecekan rilis diarahkan ke <code>api.github.com</code> sehingga deteksi update otomatis di dalam aplikasi berfungsi dengan benar.</span></div></li>
+    <li><span class="tag fix">FIX</span><div><b>Akurasi ringkasan & nama aplikasi</b><span>Filter tahun ditambahkan pada ringkasan harian & bulanan agar data lintas tahun tidak tercampur, dan label aplikasi dirapikan menjadi <b>UangKu</b>.</span></div></li>
+  </ul>
+</article>
+
 <h2>Cara instal & update aplikasi</h2>
 <p style="margin-bottom:24px">Jika sudah memiliki versi lama, cukup instal menimpa tanpa menghapus aplikasi agar datamu tetap aman.</p>
 <ol>
-  <li><b>Unduh APK v1.6</b><span>Tekan tombol Download UangKu v1.6 di bagian atas halaman ini.</span></li>
+  <li><b>Unduh APK v1.7</b><span>Tekan tombol Download UangKu v1.7 di bagian atas halaman ini.</span></li>
   <li><b>Buka file unduhan</b><span>Ketuk file UangKu.apk di bilah notifikasi atau folder Download ponsel.</span></li>
   <li><b>Instal / update</b><span>Pilih Tetap Instal / Update jika diminta izin keamanan Android.</span></li>
 </ol>
@@ -120,7 +137,7 @@ const t=document.querySelectorAll('.tabs button'),s=document.querySelectorAll('.
 if('IntersectionObserver' in window){
 document.documentElement.classList.add('js');
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('h2,article,blockquote,li').forEach(e=>{const w=document.createElement('div');w.className='rv';if(e.matches('.top'))w.style.gridColumn='1/-1';if(e.tagName!=='LI'){e.before(w);w.append(e);o.observe(w)}else{e.classList.add('rv');o.observe(e)}});
+document.querySelectorAll('h2,article,blockquote,.w>ol>li').forEach(e=>{const w=document.createElement('div');w.className='rv';if(e.matches('.top'))w.style.gridColumn='1/-1';if(e.tagName!=='LI'){e.before(w);w.append(e);o.observe(w)}else{e.classList.add('rv');o.observe(e)}});
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nums=[...document.querySelectorAll('.screen b')];nums.forEach(b=>b.dataset.v=b.textContent);
@@ -134,3 +151,4 @@ t.forEach((b,n)=>b.onclick=()=>{clearInterval(auto);show(n)});
 </script>
 </body>
 </html>
+
