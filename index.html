@@ -6,66 +6,92 @@
 <title>UangKu v1.9 — Aplikasi Keuangan & Portofolio Modern</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05100d;--card:#0c1d18;--ink:#eefcf5;--mute:#9bbcae;--green:#3ee6a0;--lime:#c8f560;--line:#1f3d32;color-scheme:dark}
+/* Tema Sage Liquid Glass, mengikuti SageGlass & SageBackground di main.dart */
+:root{--ink:#0f2926;--mute:#16332f;--teal:#0f766e;--line:#0f29261f;color-scheme:light;
+--glass:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.38));
+--edge:1.2px solid rgba(255,255,255,.65);--shadow:0 6px 12px rgba(0,0,0,.05),inset 0 1px 0 rgba(255,255,255,.6)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+html{scroll-behavior:smooth;background:#91b0aa}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);line-height:1.65;overflow-x:hidden;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#6b8e88,#91b0aa,#b6ccc8)}
 .w{max-width:1040px;margin:auto;padding:0 20px}
-a.btn{display:inline-block;background:var(--lime);color:#0d2b22;font-weight:800;text-decoration:none;padding:14px 24px;border-radius:99px;animation:pulse 2s infinite;transition:scale .2s}
+.hero,.phone,article,blockquote,ol>li,a.alt{background:var(--glass);border:var(--edge);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+a.btn{display:inline-block;background:var(--teal);color:#fff;font-weight:800;text-decoration:none;padding:14px 24px;border-radius:99px;animation:pulse 2s infinite;transition:scale .2s}
 a.btn:hover{scale:1.07}
-a.alt{display:inline-block;color:#eefcf5;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:99px;border:1px solid var(--line);background:#ffffff0a;margin-left:10px;transition:border-color .2s,background .2s}
-a.alt:hover{border-color:var(--green);background:#ffffff14}
-.hero{background:linear-gradient(135deg,#0c3b2c99,#10152f99);border:1px solid #ffffff22;perspective:900px;color:#fff;border-radius:32px;padding:44px 28px;display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
-h1{font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:18px;background:linear-gradient(90deg,#fff,#c8f560,#3ee6a0,#8fb4ff,#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-.hero p{color:#cfe6dc;margin-bottom:24px}
+a.alt{display:inline-block;color:var(--ink);font-weight:600;text-decoration:none;padding:13px 22px;border-radius:99px;margin-left:10px;transition:background .2s}
+a.alt:hover{background:#ffffffb3}
+.hero{perspective:900px;border-radius:32px;padding:44px 28px;display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+h1{font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:18px;background:linear-gradient(90deg,#0f2926,#0b5f58,#0f2926,#134e4a,#0f2926);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.hero p{color:var(--mute);margin-bottom:24px}
 .hero .meta{font-size:.85rem;margin:18px 0 0}
-.phone{background:var(--card);color:var(--ink);border-radius:30px;border:8px solid #000;padding:18px;width:100%;max-width:310px;justify-self:center;box-shadow:0 30px 80px #3ee6a055;animation:float 4s ease-in-out infinite}
+.phone{border-radius:30px;padding:18px;width:100%;max-width:310px;justify-self:center;box-shadow:0 24px 60px rgba(15,41,38,.22),inset 0 1px 0 #fff;animation:float 4s ease-in-out infinite}
 .tabs{display:flex;gap:6px;margin-bottom:16px}
-.tabs button{flex:1;border:0;border-radius:99px;padding:8px;font-family:inherit;font-size:.85rem;font-weight:600;background:var(--bg);color:var(--ink);cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--green);color:var(--bg)}
+.tabs button{flex:1;border:1px solid #ffffff80;border-radius:99px;padding:8px;font-family:inherit;font-size:.85rem;font-weight:600;background:#ffffff38;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff}
 .screen{min-height:235px}
 .screen b{display:block;font-size:1.8rem;margin-bottom:8px}
 .row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}
 h2{font-size:1.9rem;letter-spacing:-.02em;margin:64px 0 20px;line-height:1.25}
 #fitur{scroll-margin-top:80px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:translate .3s,border-color .3s,box-shadow .3s}
-article:hover{translate:0 -8px;border-color:var(--green);box-shadow:0 18px 45px #3ee6a033}
-article.top{grid-column:1/-1;background:linear-gradient(120deg,#c8f560,#3ee6a0);color:#0d2b22;border:0}
+article{border-radius:24px;padding:24px;transition:translate .3s,box-shadow .3s}
+article:hover{translate:0 -8px;box-shadow:0 18px 40px rgba(15,41,38,.2),inset 0 1px 0 #fff}
+article.top{grid-column:1/-1;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.48))}
 h3{font-size:1.15rem;margin-bottom:6px}
 article p,li span{color:var(--mute)}
-article.top p{color:#12392b}
-.cl{list-style:none;padding:0;display:grid;gap:12px}
-.cl li{padding:0;display:flex;gap:12px;align-items:flex-start}
-.cl li::before{content:none}
-.tag{flex-shrink:0;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:99px;margin-top:3px}
-.tag.new{background:#3ee6a022;color:var(--green);border:1px solid #3ee6a044}
-.tag.fix{background:#c8f56022;color:var(--lime);border:1px solid #c8f56044}
-blockquote{margin-top:64px;border-left:5px solid var(--green);padding-left:20px;font-size:1.35rem;font-weight:600}
+blockquote{margin-top:64px;border-radius:24px;padding:24px;font-size:1.35rem;font-weight:600}
 blockquote footer{font-size:.9rem;color:var(--mute);margin-top:8px}
 ol{padding:0;list-style:none;counter-reset:s}
-li{counter-increment:s;position:relative;padding:0 0 22px 56px}
-li::before{content:counter(s);position:absolute;left:0;width:38px;height:38px;border-radius:50%;background:var(--green);color:var(--bg);display:grid;place-items:center;font-weight:800}
+li{counter-increment:s;position:relative;border-radius:22px;padding:16px 18px 16px 72px;margin-bottom:10px}
+li::before{content:counter(s);position:absolute;left:18px;top:18px;width:38px;height:38px;border-radius:50%;background:#ffffffcc;color:var(--teal);display:grid;place-items:center;font-weight:800}
 li b{display:block}
 .end{text-align:center;padding:40px 0}
-a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-body::before,body::after{content:"";position:fixed;width:70vmax;height:70vmax;border-radius:50%;z-index:-1;filter:blur(90px);opacity:.28;animation:drift 12s ease-in-out infinite alternate}
-body::before{background:#10c98a;top:-30vmax;left:-25vmax}
-body::after{background:#5b5cf0;bottom:-35vmax;right:-30vmax;animation-delay:-6s}
-@keyframes drift{to{transform:translate(20vw,15vh) scale(1.25)}}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+body::before,body::after{content:"";position:fixed;border-radius:50%;z-index:-1;animation:drift 12s ease-in-out infinite alternate}
+body::before{width:min(420px,60vmax);aspect-ratio:1;background:#ffffff38;top:-110px;right:-80px}
+body::after{width:min(380px,55vmax);aspect-ratio:1;background:#0d948840;bottom:40px;left:-100px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(-4vw,10vh) scale(1.15)}}
 @keyframes shine{to{background-position:300%}}
 @keyframes float{0%,100%{transform:translateY(0) rotateY(-9deg)}50%{transform:translateY(-16px) rotateY(7deg)}}
 .screen:not([hidden]) .row{animation:in .5s both}
 .screen .row:nth-of-type(2){animation-delay:.12s}.screen .row:nth-of-type(3){animation-delay:.24s}
 @keyframes in{from{opacity:0;transform:translateX(30px)}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #c8f56099}70%,100%{box-shadow:0 0 0 18px #c8f56000}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #0f766e99}70%,100%{box-shadow:0 0 0 18px #0f766e00}}
 .js .rv{opacity:0;transform:translateY(40px) scale(.96);transition:.7s cubic-bezier(.2,.8,.2,1)}
 .js .rv.on{opacity:1;transform:none}
 .rv>article{height:100%}
+/* Animasi tambahan */
+body::before{animation:drift 9s ease-in-out infinite alternate,morph 7s ease-in-out infinite alternate}
+body::after{animation:drift 11s -6s ease-in-out infinite alternate,morph 8s -3s ease-in-out infinite alternate}
+@keyframes morph{0%{border-radius:50%}50%{border-radius:38% 62% 60% 40%/55% 40% 60% 45%}100%{border-radius:62% 38% 42% 58%/42% 60% 40% 58%}}
+.bubble{position:fixed;bottom:-80px;z-index:-1;border-radius:50%;pointer-events:none;border:1px solid #ffffffb3;background:radial-gradient(circle at 30% 30%,#ffffffd9,#ffffff26 45%,#ffffff12);animation:rise linear infinite}
+@keyframes rise{50%{translate:40px -60vh}to{translate:-20px -120vh}}
+.bar{position:fixed;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,#0f766e,#2dd4bf,#fff);transform-origin:left;transform:scaleX(0);z-index:9}
+.hero>div:first-child>*{animation:enter .8s cubic-bezier(.2,.8,.2,1) backwards}
+.hero>div:first-child>:nth-child(2){animation-delay:.15s}
+.hero>div:first-child>:nth-child(3){animation-delay:.3s}
+.hero>div:first-child>:nth-child(4){animation-delay:.45s}
+.hero>div:first-child>:nth-child(5){animation-delay:.6s}
+.hero>div:first-child>h1{animation:enter .8s backwards,shine 6s linear infinite}
+.hero>div:first-child>a.btn{animation:enter .8s .3s backwards,pulse 2s 1.1s infinite}
+@keyframes enter{from{opacity:0;translate:-40px 0;filter:blur(8px)}}
+article,li{overflow:hidden}
+article{position:relative;animation:bob 5s ease-in-out infinite}
+.rv:nth-child(even)>article{animation-delay:-2.5s}
+article:hover{translate:none;scale:1.03}
+@keyframes bob{50%{translate:0 -8px}}
+article::after,.hero::after,li::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#ffffff8c,transparent);transform:skewX(-20deg);animation:sweep 5s ease-in-out infinite;pointer-events:none}
+.hero{position:relative;overflow:hidden}
+@keyframes sweep{0%,55%{left:-60%}100%{left:140%}}
+li::before{animation:beat 2s ease-in-out infinite}
+@keyframes beat{50%{scale:1.15}}
+.ripple{position:fixed;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid #fff;pointer-events:none;z-index:9;animation:ripple .7s ease-out forwards}
+@keyframes ripple{to{scale:6;opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
 <div class="w" style="padding-top:28px">
 <header class="hero">
   <div>
@@ -137,7 +163,14 @@ function show(n){i=n;t.forEach((x,j)=>{x.setAttribute('aria-selected',n===j);s[j
 count(nums[0]);
 const auto=setInterval(()=>{if(!still)show((i+1)%3)},3500);
 t.forEach((b,n)=>b.onclick=()=>{clearInterval(auto);show(n)});
+// Animasi tambahan: gelembung, bar scroll, riak sentuh, kartu miring
+if(!still){
+for(let k=0;k<14;k++){const b=document.createElement('i'),z=14+Math.random()*50;b.className='bubble';b.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;document.body.append(b)}
+const bar=document.createElement('div');bar.className='bar';document.body.append(bar);
+addEventListener('scroll',()=>{bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight||1)})`},{passive:true});
+addEventListener('pointerdown',e=>{const r=document.createElement('i');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);r.onanimationend=()=>r.remove()});
+document.querySelectorAll('article').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg)`};c.onpointerleave=c.onpointercancel=()=>c.style.transform=''});
+}
 </script>
 </body>
 </html>
-
