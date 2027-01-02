@@ -87,6 +87,21 @@ li::before{animation:beat 2s ease-in-out infinite}
 @keyframes beat{50%{scale:1.15}}
 .ripple{position:fixed;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid #fff;pointer-events:none;z-index:9;animation:ripple .7s ease-out forwards}
 @keyframes ripple{to{scale:6;opacity:0}}
+/* Polesan: kaca lebih hidup */
+.bg{background:radial-gradient(60% 50% at 85% 20%,#c9f3e8cc,transparent 70%),radial-gradient(55% 45% at 10% 65%,#3fa99bb3,transparent 70%),radial-gradient(40% 35% at 70% 90%,#e8f7c8b3,transparent 70%),linear-gradient(135deg,#6b8e88,#91b0aa,#b6ccc8)}
+.hero,.phone,article,blockquote,ol>li{box-shadow:0 14px 34px rgba(15,41,38,.14),inset 1px 1px 0 #fff,inset -1px -1px 0 #ffffff80,inset 0 0 24px #ffffff40}
+.hero,article,blockquote{background-image:radial-gradient(260px circle at var(--x,20%) var(--y,0%),#ffffffa6,transparent 70%),linear-gradient(135deg,#ffffff80,#ffffff47)}
+.phone{position:relative;border:7px solid #ffffffb3;border-radius:42px;padding:44px 18px 20px}
+.phone::before{content:"";position:absolute;top:13px;left:50%;translate:-50%;width:84px;height:20px;border-radius:99px;background:#0f2926}
+.screen b{font-size:2rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.row span{font-weight:800}
+.meter{display:block;height:7px;border-radius:99px;background:#0f29261f;overflow:hidden;margin-bottom:8px}
+.meter i{display:block;width:60%;height:100%;border-radius:99px;background:linear-gradient(90deg,#0f766e,#2dd4bf);animation:fill 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes fill{from{width:0}}
+.ico{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#ffffffc7;margin-bottom:14px;box-shadow:0 6px 14px #0f29261f}
+.ico svg{width:26px;height:26px;fill:none;stroke:#0f766e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+article:hover .ico{animation:beat .8s ease-in-out}
+@media(max-width:600px){.hero{padding:30px 20px}a.btn,a.alt{display:block;text-align:center;margin:0 0 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -171,6 +186,11 @@ addEventListener('scroll',()=>{bar.style.transform=`scaleX(${scrollY/(document.d
 addEventListener('pointerdown',e=>{const r=document.createElement('i');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);r.onanimationend=()=>r.remove()});
 document.querySelectorAll('article').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg)`};c.onpointerleave=c.onpointercancel=()=>c.style.transform=''});
 }
+// Ikon fitur, bar budget, dan pantulan cahaya
+const ikon=['M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zm0 0l13-3v3M16 13h2','M12 3a9 9 0 109 9h-9z M15 3.5A9 9 0 0120.500 9H15z','M4 8h14l-4-4M20 16H6l4 4','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5','M4 20V10M10 20V4M16 20v-7M3 20h18'];
+document.querySelectorAll('article').forEach((c,k)=>c.insertAdjacentHTML('afterbegin',`<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${ikon[k]}"/></svg></span>`));
+document.querySelectorAll('.screen')[0].querySelectorAll('.row')[1].insertAdjacentHTML('afterend','<span class="meter"><i></i></span>');
+document.querySelectorAll('.hero,article,blockquote').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
 </script>
 </body>
 </html>
