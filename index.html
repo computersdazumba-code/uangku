@@ -102,6 +102,13 @@ li::before{animation:beat 2s ease-in-out infinite}
 .ico svg{width:26px;height:26px;fill:none;stroke:#0f766e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 article:hover .ico{animation:beat .8s ease-in-out}
 @media(max-width:600px){.hero{padding:30px 20px}a.btn,a.alt{display:block;text-align:center;margin:0 0 10px}}
+/* Grafik IHSG & BTC */
+.chart{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;background:#ffffff70;border-radius:16px;padding:8px 10px 4px;margin-bottom:8px;font-size:.85rem;font-weight:800}
+.chart small{font-weight:400;font-size:.7rem}
+.chart svg{width:100%;height:46px}
+.chart .area{opacity:.18}
+.chart .line{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:draw 1.4s ease-out backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -128,6 +135,8 @@ article:hover .ico{animation:beat .8s ease-in-out}
     </div>
     <div class="screen" hidden>
       Total aset online & offline<b>Rp 125.000.000</b>
+      <div class="chart"><span>IHSG</span><small>ilustrasi</small><svg viewBox="0 0 240 52" role="img" aria-label="Contoh grafik IHSG"><path class="area" fill="#0f766e" d="M0 40 L24 34 L48 38 L72 26 L96 30 L120 20 L144 25 L168 16 L192 22 L216 12 L240 8 V52 H0Z"/><path class="line" stroke="#0f766e" pathLength="1" d="M0 40 L24 34 L48 38 L72 26 L96 30 L120 20 L144 25 L168 16 L192 22 L216 12 L240 8"/></svg></div>
+      <div class="chart"><span>BTC</span><small>ilustrasi</small><svg viewBox="0 0 240 52" role="img" aria-label="Contoh grafik BTC"><path class="area" fill="#b45309" d="M0 36 L24 42 L48 28 L72 32 L96 18 L120 27 L144 14 L168 24 L192 10 L216 17 L240 6 V52 H0Z"/><path class="line" stroke="#b45309" pathLength="1" d="M0 36 L24 42 L48 28 L72 32 L96 18 L120 27 L144 14 L168 24 L192 10 L216 17 L240 6"/></svg></div>
       <div class="row">Untung<span>+Rp 18.400.000</span></div>
       <div class="row">BBCA & Bitcoin<span>Online</span></div>
       <div class="row">Emas 15 gram<span>Offline</span></div>
@@ -148,6 +157,10 @@ article:hover .ico{animation:beat .8s ease-in-out}
   <article><h3>Hutang & piutang</h3><p>Catat uang yang dipinjamkan maupun pinjaman pribadi lengkap dengan status lunas agar tidak terlupa.</p></article>
   <article><h3>Kalender keuangan</h3><p>Pilih tanggal mana pun pada kalender interaktif untuk melacak seluruh riwayat transaksi di hari tersebut.</p></article>
   <article><h3>Net Worth, kalkulator & Excel</h3><p>Hitung total kekayaan bersih otomatis, kalkulator cepat, target tabungan, notepad, dan ekspor data ke Excel (CSV).</p></article>
+  <article><h3>Grafik pasar IHSG &amp; crypto</h3><p>Pantau grafik IHSG, saham BBCA, BBRI, BBNI, BMRI, serta BTC, ETH, SOL, BNB, XRP, dan DOGE. Perlu koneksi internet.</p></article>
+  <article><h3>E-Money &amp; Cash</h3><p>Lihat saldo per dompet, baik uang tunai maupun e-money.</p></article>
+  <article><h3>Recap Tahunan</h3><p>Rangkuman keuangan setahun dalam bentuk sertifikat.</p></article>
+  <article><h3>Mode terang, gelap &amp; update</h3><p>Ganti tema sesuai selera dan perbarui aplikasi langsung dari dalamnya.</p></article>
 </div>
 
 <blockquote>“Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.”<footer>Developer UangKu</footer></blockquote>
@@ -187,7 +200,7 @@ addEventListener('pointerdown',e=>{const r=document.createElement('i');r.classNa
 document.querySelectorAll('article').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg)`};c.onpointerleave=c.onpointercancel=()=>c.style.transform=''});
 }
 // Ikon fitur, bar budget, dan pantulan cahaya
-const ikon=['M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zm0 0l13-3v3M16 13h2','M12 3a9 9 0 109 9h-9z M15 3.5A9 9 0 0120.500 9H15z','M4 8h14l-4-4M20 16H6l4 4','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5','M4 20V10M10 20V4M16 20v-7M3 20h18'];
+const ikon=['M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zm0 0l13-3v3M16 13h2','M12 3a9 9 0 109 9h-9z M15 3.5A9 9 0 0120.500 9H15z','M4 8h14l-4-4M20 16H6l4 4','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5','M4 20V10M10 20V4M16 20v-7M3 20h18','M3 17l6-6 4 4 8-8M15 7h6v6','M7 3h10v18H7zM11 18h2','M12 3a6 6 0 110 12 6 6 0 010-12zM9 14l-2 7 5-3 5 3-2-7','M12 3a9 9 0 100 18 9 9 0 000-18zm0 0v18'];
 document.querySelectorAll('article').forEach((c,k)=>c.insertAdjacentHTML('afterbegin',`<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${ikon[k]}"/></svg></span>`));
 document.querySelectorAll('.screen')[0].querySelectorAll('.row')[1].insertAdjacentHTML('afterend','<span class="meter"><i></i></span>');
 document.querySelectorAll('.hero,article,blockquote').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
